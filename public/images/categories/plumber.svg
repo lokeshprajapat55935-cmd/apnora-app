@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Plumber service</title>
+  <desc id="desc">A tap, water flow, and pipe repair illustration.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <circle cx="112" cy="98" r="84" fill="#38bdf8" opacity=".12"/>
+  <circle cx="526" cy="322" r="108" fill="#14b8a6" opacity=".11"/>
+  <rect x="112" y="114" width="416" height="232" rx="30" fill="#fff" stroke="#93c5fd" stroke-width="4"/>
+  <path d="M220 166h134c48 0 74 26 74 70v12" fill="none" stroke="#334155" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190 146h88v42h-88z" fill="#e2e8f0" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M168 122h134" stroke="#334155" stroke-width="16" stroke-linecap="round"/>
+  <path d="M428 248c0 48-56 48-56 92h112c0-44-56-44-56-92z" fill="url(#water)" opacity=".88"/>
+  <path d="M178 270h194" stroke="#0f766e" stroke-width="18" stroke-linecap="round"/>
+  <path d="M204 236h92M204 304h126" stroke="#60a5fa" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="378" cy="270" r="18" fill="#f8fafc" stroke="#0f766e" stroke-width="8"/>
+</svg>

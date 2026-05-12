@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Labour service</title>
+  <desc id="desc">A helmet, boxes, and construction support illustration.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="helmet" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <circle cx="110" cy="96" r="86" fill="#f59e0b" opacity=".13"/>
+  <circle cx="520" cy="324" r="104" fill="#14b8a6" opacity=".10"/>
+  <rect x="108" y="100" width="424" height="236" rx="30" fill="#fff" stroke="#fde68a" stroke-width="4"/>
+  <path d="M236 194c0-62 38-96 84-96s84 34 84 96z" fill="url(#helmet)" stroke="#92400e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M202 194h236" stroke="#92400e" stroke-width="18" stroke-linecap="round"/>
+  <path d="M320 104v74M274 118v54M366 118v54" stroke="#92400e" stroke-width="10" stroke-linecap="round" opacity=".45"/>
+  <rect x="178" y="238" width="108" height="70" rx="12" fill="#ecfeff" stroke="#0f766e" stroke-width="6"/>
+  <rect x="318" y="238" width="144" height="70" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="6"/>
+  <path d="M204 272h56M350 272h80" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
+  <path d="M156 326h328" stroke="#0f766e" stroke-width="14" stroke-linecap="round"/>
+  <path d="M514 218 462 166M514 218l-52 52" stroke="#334155" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

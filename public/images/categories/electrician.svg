@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Electrician service</title>
+  <desc id="desc">A neat electrical panel, switches, and a service tool illustration.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#dff7f2"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#facc15"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <circle cx="516" cy="76" r="84" fill="#facc15" opacity=".16"/>
+  <circle cx="96" cy="342" r="92" fill="#14b8a6" opacity=".13"/>
+  <rect x="116" y="84" width="408" height="252" rx="28" fill="#ffffff" stroke="#99d8ce" stroke-width="4"/>
+  <rect x="152" y="128" width="136" height="76" rx="16" fill="#e6fffb" stroke="#58bfb1" stroke-width="4"/>
+  <rect x="336" y="128" width="136" height="76" rx="16" fill="#fef9c3" stroke="#eab308" stroke-width="4"/>
+  <rect x="152" y="244" width="320" height="42" rx="14" fill="#ecfeff" stroke="#67e8f9" stroke-width="4"/>
+  <path d="M230 116 190 196h48l-30 96 94-126h-54l34-50z" fill="url(#bolt)" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M384 152h52M384 178h32M184 266h224" stroke="#0f766e" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="450" cy="266" r="11" fill="#14b8a6"/>
+  <path d="M474 300c34 4 58 24 62 48" fill="none" stroke="#0f766e" stroke-width="14" stroke-linecap="round"/>
+  <path d="M536 348 570 314" stroke="#0f766e" stroke-width="14" stroke-linecap="round"/>
+</svg>
