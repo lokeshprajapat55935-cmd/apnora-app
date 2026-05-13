@@ -25,7 +25,9 @@ export type TrustMetric = {
 
 export type FeaturedWorker = {
   id: string
+  userId: string
   name: string
+  displayName: string
   trade: string
   city: string
   rating: number
@@ -43,5 +45,7 @@ export type FeaturedWorker = {
   verified: boolean
   categorySlug: ServiceCategorySlug
   gallery: string[]
+  workGallery: string[]
   reviews: WorkerReview[]
+  categories: any[]
 }

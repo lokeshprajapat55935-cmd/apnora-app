@@ -24,7 +24,9 @@ export { SERVICE_CATEGORIES as serviceCategories }
 export const featuredWorkers: FeaturedWorker[] = [
   {
     id: "w-1",
+    userId: "u-1",
     name: "Ramesh Kumar",
+    displayName: "Ramesh Kumar",
     trade: "Electrician",
     city: "Delhi",
     rating: 4.8,
@@ -44,6 +46,22 @@ export const featuredWorkers: FeaturedWorker[] = [
     gallery: [
       "/images/categories/electrician.svg",
       "/images/categories/ac-cooler-fan-tv-repair.svg",
+    ],
+    workGallery: [
+      "/images/categories/electrician.svg",
+      "/images/categories/ac-cooler-fan-tv-repair.svg",
+    ],
+    categories: [
+      {
+        categorySlug: "electrician",
+        startingPrice: 149,
+        visitCharge: 149,
+        minPrice: 149,
+        maxPrice: 2500,
+        pricingType: "inspection" as const,
+        customPricingNote: "Starts from Rs 149. Final price after inspection.",
+        emergencyAvailable: true,
+      },
     ],
     reviews: [
       {
@@ -66,7 +84,9 @@ export const featuredWorkers: FeaturedWorker[] = [
   },
   {
     id: "w-2",
+    userId: "u-2",
     name: "Suresh Yadav",
+    displayName: "Suresh Yadav",
     trade: "Plumber",
     city: "Noida",
     rating: 4.6,
@@ -87,6 +107,22 @@ export const featuredWorkers: FeaturedWorker[] = [
     gallery: [
       "/images/categories/plumber.svg",
       "/images/categories/labour.svg",
+    ],
+    workGallery: [
+      "/images/categories/plumber.svg",
+      "/images/categories/labour.svg",
+    ],
+    categories: [
+      {
+        categorySlug: "plumber",
+        startingPrice: 149,
+        visitCharge: 149,
+        minPrice: 149,
+        maxPrice: 3000,
+        pricingType: "custom" as const,
+        customPricingNote: "Visit charge applies. Material and fitting costs are quoted on-site.",
+        emergencyAvailable: true,
+      },
     ],
     reviews: [
       {
@@ -109,7 +145,9 @@ export const featuredWorkers: FeaturedWorker[] = [
   },
   {
     id: "w-3",
+    userId: "u-3",
     name: "Amit Sharma",
+    displayName: "Amit Sharma",
     trade: "AC / Cooler / Fan / TV Repair",
     city: "Gurgaon",
     rating: 4.9,
@@ -130,6 +168,22 @@ export const featuredWorkers: FeaturedWorker[] = [
     gallery: [
       "/images/categories/ac-cooler-fan-tv-repair.svg",
       "/images/categories/electrician.svg",
+    ],
+    workGallery: [
+      "/images/categories/ac-cooler-fan-tv-repair.svg",
+      "/images/categories/electrician.svg",
+    ],
+    categories: [
+      {
+        categorySlug: "ac-cooler-fan-tv-repair",
+        startingPrice: 199,
+        visitCharge: 199,
+        minPrice: 199,
+        maxPrice: 4000,
+        pricingType: "inspection" as const,
+        customPricingNote: "Inspection required for gas refill, TV panel, and board faults.",
+        emergencyAvailable: true,
+      },
     ],
     reviews: [
       {
@@ -152,7 +206,9 @@ export const featuredWorkers: FeaturedWorker[] = [
   },
   {
     id: "w-4",
+    userId: "u-4",
     name: "Mahesh Pal",
+    displayName: "Mahesh Pal",
     trade: "Labour",
     city: "Delhi",
     rating: 4.7,
@@ -173,6 +229,22 @@ export const featuredWorkers: FeaturedWorker[] = [
     gallery: [
       "/images/categories/labour.svg",
       "/images/categories/plumber.svg",
+    ],
+    workGallery: [
+      "/images/categories/labour.svg",
+      "/images/categories/plumber.svg",
+    ],
+    categories: [
+      {
+        categorySlug: "labour",
+        startingPrice: 499,
+        visitCharge: 0,
+        minPrice: 499,
+        maxPrice: 2500,
+        pricingType: "custom" as const,
+        customPricingNote: "Daily wage, helper, loading, and shifting quotes vary by team size.",
+        emergencyAvailable: false,
+      },
     ],
     reviews: [
       {

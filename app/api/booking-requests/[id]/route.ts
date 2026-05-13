@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from "@/lib/supabase/server"
+import { createClient } from "@/utils/supabase/server"
 import { NextRequest, NextResponse } from "next/server"
 
 export async function PATCH(
@@ -7,7 +7,7 @@ export async function PATCH(
 ) {
   try {
     const { id } = await params
-    const supabase = await createServerSupabaseClient()
+    const supabase = await createClient()
 
     // Check if user is authenticated
     const {
@@ -217,17 +217,19 @@ export async function GET(
       )
     }
 
-    const { data: bookingRequest, error } = await supabase
+    const result = await supabase
       .from("booking_requests")
       .select(`
         *,
-        client:auth.users!client_id(id, email, raw_user_meta_data),
-        worker:worker_profiles!worker_id(id, display_name, city, rating, verified),
-        category:categories!category_slug(slug, title, short_title, visit_charge),
-        sub_service:sub_services!sub_service_id(id, label, description)
+        client:auth.users!booking_requests_client_id_fkey(id, email, raw_user_meta_data),
+        worker:worker_profiles!booking_requests_worker_id_fkey(id, display_name, city, rating, verified),
+        category:categories!booking_requests_category_slug_fkey(slug, title, short_title, visit_charge),
+        sub_service:sub_services!booking_requests_sub_service_id_fkey(id, label, description)
       `)
       .eq("id", id)
       .single()
+
+    const { data: bookingRequest, error } = result as any
 
     if (error) {
       console.error("Error fetching booking request:", error)
@@ -245,8 +247,8 @@ export async function GET(
     }
 
     // Check if user is authorized to view this request
-    const isClient = bookingRequest.client_id === user.id
-    const isWorker = bookingRequest.worker_id === user.id
+    const isClient = (bookingRequest as any).client_id === user.id
+    const isWorker = (bookingRequest as any).worker_id === user.id
 
     if (!isClient && !isWorker) {
       return NextResponse.json(
@@ -259,16 +261,16 @@ export async function GET(
     let clientPhone = null
     let workerPhone = null
 
-    if (bookingRequest.contact_unlocked) {
+    if ((bookingRequest as any).contact_unlocked) {
       const { data: clientPhoneData } = await supabase
         .rpc("get_user_phone_number", {
-          target_user_id: bookingRequest.client_id,
+          target_user_id: (bookingRequest as any).client_id,
           booking_request_id: id,
         })
 
       const { data: workerPhoneData } = await supabase
         .rpc("get_user_phone_number", {
-          target_user_id: bookingRequest.worker_id,
+          target_user_id: (bookingRequest as any).worker_id,
           booking_request_id: id,
         })
 

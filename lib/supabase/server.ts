@@ -1,24 +1,30 @@
-import { createClient } from "@supabase/supabase-js"
+import { createServerClient } from "@supabase/ssr"
 import { cookies } from "next/headers"
 
-export function createClient() {
-  const cookieStore = cookies()
+export async function createClient() {
+  const cookieStore = await cookies()
   
-  return createClient(
+  return createServerClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookies: {
-        get(name: string) {
-          return cookieStore.get(name)?.value
+        getAll() {
+          return cookieStore.getAll()
         },
-        set(name: string, value: string, options: any) {
-          cookieStore.set(name, value, options)
+        setAll(cookiesToSet) {
+          try {
+            cookiesToSet.forEach(({ name, options, value }) => {
+              cookieStore.set(name, value, options as any)
+            })
+          } catch {
+            // Server Components cannot write cookies. The proxy refresh path
+            // handles auth cookie persistence before protected UI renders.
+          }
         },
-        remove(name: string, options: any) {
-          cookieStore.set(name, '', { ...options, maxAge: 0 })
-        }
-      }
+      },
     }
   )
 }
+
+type Database = any

@@ -9,7 +9,7 @@ export async function createServerSupabaseClient() {
   const cookieStore = await cookies()
   const { publishableKey, url } = getSupabaseConfig()
 
-  return createServerClient(url, publishableKey, {
+  return createServerClient<Database>(url, publishableKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll()
@@ -17,7 +17,7 @@ export async function createServerSupabaseClient() {
       setAll(cookiesToSet) {
         try {
           cookiesToSet.forEach(({ name, options, value }) => {
-            cookieStore.set(name, value, options)
+            cookieStore.set(name, value, options as any)
           })
         } catch {
           // Server Components cannot write cookies. The proxy refresh path
@@ -27,3 +27,5 @@ export async function createServerSupabaseClient() {
     },
   })
 }
+
+type Database = any

@@ -45,7 +45,7 @@ export default async function WorkerRequestPage({
 
   return (
     <BookingRequestForm
-      worker={worker}
+      worker={worker as any}
       categorySlug={categorySlug as any}
       subServiceId={subServiceId}
     />

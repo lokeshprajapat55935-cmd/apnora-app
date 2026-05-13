@@ -1,9 +1,9 @@
-import { createServerSupabaseClient } from "@/lib/supabase/server"
+import { createClient } from "@/utils/supabase/server"
 import { NextRequest, NextResponse } from "next/server"
 
 export async function POST(request: NextRequest) {
   try {
-    const supabase = await createServerSupabaseClient()
+    const supabase = await createClient()
 
     // Check if user is authenticated
     const {
@@ -106,7 +106,7 @@ export async function POST(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     const { searchParams } = new URL(request.url)
     const status = searchParams.get("status")
     const role = searchParams.get("role") // "client" or "worker"
@@ -152,7 +152,7 @@ export async function GET(request: NextRequest) {
       query = query.eq("status", status)
     }
 
-    const { data: requests, error } = await query
+    const { data: requests, error } = (await query) as any
 
     if (error) {
       console.error("Error fetching booking requests:", error)

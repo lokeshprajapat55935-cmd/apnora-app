@@ -109,6 +109,8 @@ export interface BookingRequest {
   worker?: WorkerProfile
   category?: ServiceCategory
   subService?: SubService
+  clientPhone?: string | null
+  workerPhone?: string | null
 }
 
 export interface ServiceCategory {
