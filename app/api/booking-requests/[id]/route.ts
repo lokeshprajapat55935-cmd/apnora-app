@@ -202,7 +202,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params
-    const supabase = createClient()
+    const supabase = await createClient()
 
     // Check if user is authenticated
     const {
